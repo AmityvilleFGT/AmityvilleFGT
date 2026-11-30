@@ -2,7 +2,7 @@
 Uses <base href=BASE> so links work from any missing URL.
 BASE is "/AmityvilleFGT/" while the site is on amityvillefgt.github.io;
 change it to "/" once www.amityvillefgt.com is connected."""
-BASE = "/AmityvilleFGT/"
+BASE = "/"
 import layout
 
 BODY = """

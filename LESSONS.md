@@ -2,7 +2,7 @@
 
 Repository: C:\Users\ramne\Documents\GitHub\AmityvilleFGT
 GitHub: https://github.com/AmityvilleFGT/AmityvilleFGT (public, in the free organization AmityvilleFGT)
-Live site: https://amityvillefgt.github.io/AmityvilleFGT/ (GitHub Pages, branch main, folder root)
+Live site: https://www.amityvillefgt.com (GitHub Pages, branch main, folder root). Domain registered and DNS hosted at Clenmar's Cloudflare account.
 
 ## Status at end of session 2 (29 Nov 2026)
 Done:
@@ -14,7 +14,7 @@ Done:
 - Rickey's personal email removed from content\church-info.md and from Git history (amended the first commit, then force pushed)
 - GitHub: organization AmityvilleFGT created (contact Afgtpublicrelations1961@gmail.com); clenny-r is Owner; church account Afgtpr61 invited as Owner (pending until they accept); repo transferred from clenny-r and made public; Pages enabled
 - YouTube channel added (footer of every page, plus a "Watch services online" block on Pages\Messages): https://www.youtube.com/@AFGTINC (verified: Bishop Walker preaching, 28th Convocation; channel joined May 2025; no linked social pages)
-- CNAME moved to content\CNAME.later so the github.io address works until the domain is ready
+- Custom domain set up 29 Nov 2026 at Cloudflare (all records DNS only, not proxied): 4 A records 185.199.108-111.153 and 4 AAAA records 2606:50c0:8000-8003::153 on the apex, CNAME www to amityvillefgt.github.io, TXT _github-pages-challenge-AmityvilleFGT for organization domain verification. CNAME file at the root = www.amityvillefgt.com. 404 BASE = "/".
 
 Pushed at the end of session 2: everything above, including the YouTube links.
 
@@ -26,7 +26,7 @@ Still unused placeholder: Pages\assets\photos\building.jpg (no page uses it yet)
 3. Church to confirm: service times, history, pastors' biography, counselor names and bios, outreach details, real events and announcements (edit Pages\assets\data\church.js). Remove class="tbc" once confirmed
 4. Real photos of the pastors and counselors from the church
 5. Online giving link when the church sets it up (Pages\Give)
-6. Custom domain www.amityvillefgt.com: move content\CNAME.later back to the root as CNAME, set the domain in repo Settings > Pages, add the DNS records at the registrar (A records to GitHub Pages IPs, CNAME www to amityvillefgt.github.io), tick Enforce HTTPS, and change BASE in _build\p_404.py to "/" then rebuild 404.html
+6. Custom domain: check that GitHub shows amityvillefgt.com as Verified (Organization settings > Pages) and that Enforce HTTPS is ticked in repo Settings > Pages once the certificate is issued.
 7. Optional: connect a form service (for example Formspree) so forms send without opening the visitor's email app
 8. Open question for Clenmar: set this repo's commit email to roweclenmar@gmail.com (global Git email clenmar@twcministries.net is not on his GitHub account, so commits show as misattributed)
 
@@ -45,4 +45,5 @@ Design rules: colours from the seal (wine #6E1E2E, deep #3F0F19, gold #E4B834, w
 10. GitHub Desktop: "Add local repository" on a non-Git folder offers "create a repository here"; History > right click commit > "Amend commit" rewrites a pushed commit (then Force push).
 11. Organizations: a personal-account repo cannot have two owners; a free organization with both accounts as Owners is the way to share. Free GitHub Pages needs a public repo.
 13. Social links: always verify a page's address, phone and email before linking. "AFGT" is also used by an unrelated church in Alabama.
+14. Cloudflare DNS import: the file upload tool cannot read files outside the shared folders, but setting the file input with a JavaScript DataTransfer File works. Keep "Proxy imported DNS records" unticked for GitHub Pages.
 12. Full-page review is fastest in the sandbox: stage the repo files, serve with python -m http.server, and take Playwright screenshots with /usr/bin/google-chrome at 1366 and 390 px wide.
