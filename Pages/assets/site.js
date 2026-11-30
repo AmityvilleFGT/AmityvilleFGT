@@ -30,6 +30,21 @@
     });
   });
 
+  // welcome video: shows the YouTube video set in CHURCH.welcomeVideo, otherwise a "coming soon" panel
+  document.querySelectorAll('[data-welcome-video]').forEach(function (box) {
+    var id = C.welcomeVideo, seal = (document.querySelector('.brand img') || {}).src || '';
+    var assets = seal.replace(/img\/afgt-seal\.png.*$/, '');
+    if (C.welcomeVideoFile && !id) {
+      box.innerHTML = '<video controls playsinline preload="metadata" poster="' + assets + (C.welcomeVideoPoster || '') + '">' +
+        '<source src="' + assets + C.welcomeVideoFile + '" type="video/mp4">Your browser cannot play this video.</video>';
+    } else if (id) {
+      box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0" title="Welcome video from Amityville Full Gospel Tabernacle" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    } else {
+      box.innerHTML = '<div class="soon"><img src="' + seal + '" alt=""><strong>Welcome video coming soon</strong>' +
+        (C.youtube ? '<a href="' + C.youtube + '" rel="noopener">Watch our services on YouTube</a>' : '') + '</div>';
+    }
+  });
+
   // email links
   document.querySelectorAll('[data-church-email]').forEach(function (a) {
     a.href = 'mailto:' + C.email; if (!a.textContent.trim()) a.textContent = C.email;
@@ -39,7 +54,17 @@
   var SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function parse(d) { var p = d.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function key(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  var events = (window.EVENTS || []).slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  // weekly services repeat from 2 months back to 12 months ahead
+  var events = (window.EVENTS || []).slice();
+  (function () {
+    var t = new Date(), d = new Date(t.getFullYear(), t.getMonth() - 2, 1), end = new Date(t.getFullYear(), t.getMonth() + 12, 1);
+    for (; d < end; d.setDate(d.getDate() + 1)) {
+      (window.WEEKLY || []).forEach(function (w) {
+        if (d.getDay() === w.day) events.push({ date: key(d), time: w.time, title: w.title, detail: w.detail, colour: w.colour });
+      });
+    }
+  })();
+  events.sort(function (a, b) { return a.date === b.date ? (a.time < b.time ? -1 : 1) : (a.date < b.date ? -1 : 1); });
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
   // upcoming list (home and events pages)

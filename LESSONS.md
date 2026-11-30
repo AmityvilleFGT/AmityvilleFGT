@@ -14,6 +14,9 @@ Done:
 - Rickey's personal email removed from content\church-info.md and from Git history (amended the first commit, then force pushed)
 - GitHub: organization AmityvilleFGT created (contact Afgtpublicrelations1961@gmail.com); clenny-r is Owner; church account Afgtpr61 invited as Owner (pending until they accept); repo transferred from clenny-r and made public; Pages enabled
 - YouTube channel added (footer of every page, plus a "Watch services online" block on Pages\Messages): https://www.youtube.com/@AFGTINC (verified: Bishop Walker preaching, 28th Convocation; channel joined May 2025; no linked social pages)
+- Confirmed service times (from Clenmar, 29 Nov 2026): Sunday worship 9:45 AM, Tuesday prayer 7:00 PM, Thursday Bible study 7:00 PM. They are on the home, New here and Events pages; the calendar repeats them from window.WEEKLY in Pages\assets\data\church.js (one-off events go in window.EVENTS). Sample events, the sample announcement and the Sunday school line were removed.
+- Gold "tbc" highlight = text still waiting for church confirmation (history, pastors' bio, counselors, outreach details, pastors' welcome note). The Give page "online giving coming soon" line is no longer highlighted.
+- Home page welcome video section: plays Pages\assets\video\welcome.mp4 (33 s template made from 3 Meta AI clips plus text overlays in the site fonts; rebuild with _video\make_welcome.sh; raw clips in _video\clips are git-ignored). To use a real video later, put its YouTube id in CHURCH.welcomeVideo in church.js (takes priority), or replace welcome.mp4 and welcome-poster.jpg.
 - Custom domain set up 29 Nov 2026 at Cloudflare (all records DNS only, not proxied): 4 A records 185.199.108-111.153 and 4 AAAA records 2606:50c0:8000-8003::153 on the apex, CNAME www to amityvillefgt.github.io, TXT _github-pages-challenge-AmityvilleFGT for organization domain verification. CNAME file at the root = www.amityvillefgt.com. 404 BASE = "/".
 
 Pushed at the end of session 2: everything above, including the YouTube links.
@@ -26,7 +29,7 @@ Still unused placeholder: Pages\assets\photos\building.jpg (no page uses it yet)
 3. Church to confirm: service times, history, pastors' biography, counselor names and bios, outreach details, real events and announcements (edit Pages\assets\data\church.js). Remove class="tbc" once confirmed
 4. Real photos of the pastors and counselors from the church
 5. Online giving link when the church sets it up (Pages\Give)
-6. Custom domain: check that GitHub shows amityvillefgt.com as Verified (Organization settings > Pages) and that Enforce HTTPS is ticked in repo Settings > Pages once the certificate is issued.
+6. Custom domain: DONE 29 Nov 2026. Domain verified for the organization, DNS check successful, Enforce HTTPS on. https://www.amityvillefgt.com serves the site; amityvillefgt.com and the old github.io address redirect to it; missing pages show the 404 page.
 7. Optional: connect a form service (for example Formspree) so forms send without opening the visitor's email app
 8. Open question for Clenmar: set this repo's commit email to roweclenmar@gmail.com (global Git email clenmar@twcministries.net is not on his GitHub account, so commits show as misattributed)
 
@@ -45,5 +48,7 @@ Design rules: colours from the seal (wine #6E1E2E, deep #3F0F19, gold #E4B834, w
 10. GitHub Desktop: "Add local repository" on a non-Git folder offers "create a repository here"; History > right click commit > "Amend commit" rewrites a pushed commit (then Force push).
 11. Organizations: a personal-account repo cannot have two owners; a free organization with both accounts as Owners is the way to share. Free GitHub Pages needs a public repo.
 13. Social links: always verify a page's address, phone and email before linking. "AFGT" is also used by an unrelated church in Alabama.
+16. device_commit_files can write a stale copy if the outputs file was changed moments before. After committing, grep the device file for the new text and re-commit if it is missing.
+15. Meta AI videos: the video address is blocked from being read ("Cookie/query string data"); click each clip's Download button with JavaScript (aria-label Download) and pick the files up from C:\Users\ramne\Downloads (access granted 29 Nov 2026), newest image_YYYYMMDD_HHMMSS.mp4 files. Clips are 10 s, 1280x720, with audio. The device shell has ffmpeg. Specify a predominantly African American Pentecostal congregation and a simple sanctuary, or Meta defaults to a mostly white high-church scene.
 14. Cloudflare DNS import: the file upload tool cannot read files outside the shared folders, but setting the file input with a JavaScript DataTransfer File works. Keep "Proxy imported DNS records" unticked for GitHub Pages.
 12. Full-page review is fastest in the sandbox: stage the repo files, serve with python -m http.server, and take Playwright screenshots with /usr/bin/google-chrome at 1366 and 390 px wide.

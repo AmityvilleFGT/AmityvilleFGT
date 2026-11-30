@@ -19,16 +19,26 @@ HOME = f"""
       </div>
     </section>
 
+    <section class="alt">
+      <div class="wrap split">
+        <div>
+          <h2>Welcome to Amityville Full Gospel Tabernacle</h2>
+          <p>Take a moment to meet our church family before your first visit. We look forward to worshipping with you.</p>
+          <a class="btn btn-wine" href="Pages/About-You/">Plan your visit</a>
+        </div>
+        <div class="video" data-welcome-video></div>
+      </div>
+    </section>
+
     <section>
       <div class="wrap">
         <h2>Service times</h2>
         <div class="times">
-          <div><strong>Sunday worship</strong><span class="tbc">11:00 AM</span></div>
-          <div><strong>Sunday school</strong><span class="tbc">9:30 AM</span></div>
-          <div><strong>Bible study</strong><span class="tbc">Wednesday, 7:30 PM</span></div>
-          <div><strong>Prayer</strong><span class="tbc">Friday, 7:00 PM</span></div>
+          <div><strong>Sunday worship</strong><span>9:45 AM</span></div>
+          <div><strong>Prayer</strong><span>Tuesday, 7:00 PM</span></div>
+          <div><strong>Bible study</strong><span>Thursday, 7:00 PM</span></div>
         </div>
-        <p class="note" style="margin-top:1rem">Highlighted times are samples until the church confirms them.</p>
+        <p class="note" style="margin-top:1rem">30 Brefni Street, Amityville, NY 11701. Everyone is welcome.</p>
       </div>
     </section>
 
