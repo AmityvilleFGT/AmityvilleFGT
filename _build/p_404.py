@@ -1,5 +1,8 @@
 """404 page. Run from _build: python p_404.py
-Uses <base href="/"> so links work from any missing URL on the live domain."""
+Uses <base href=BASE> so links work from any missing URL.
+BASE is "/AmityvilleFGT/" while the site is on amityvillefgt.github.io;
+change it to "/" once www.amityvillefgt.com is connected."""
+BASE = "/AmityvilleFGT/"
 import layout
 
 BODY = """
@@ -24,7 +27,7 @@ BODY = """
 
 if __name__ == "__main__":
     html = layout.page("404", "Page not found", "Page not found.", BODY, 0)
-    html = html.replace("<head>\n", '<head>\n  <base href="/">\n  <meta name="robots" content="noindex">\n', 1)
+    html = html.replace("<head>\n", '<head>\n  <base href="' + BASE + '">\n  <meta name="robots" content="noindex">\n', 1)
     with open("../404.html", "w", encoding="utf-8") as f:
         f.write(html)
     print("built 404.html")

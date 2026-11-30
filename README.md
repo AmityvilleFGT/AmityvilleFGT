@@ -1,6 +1,6 @@
 # Amityville Full Gospel Tabernacle website
 
-Static website for Amityville Full Gospel Tabernacle (AFGT), 30 Brefni Street, Amityville, NY 11701. Intended address: www.amityvillefgt.com (see `CNAME`). Hosted with GitHub Pages; no server or database.
+Static website for Amityville Full Gospel Tabernacle (AFGT), 30 Brefni Street, Amityville, NY 11701. Live at https://amityvillefgt.github.io/AmityvilleFGT/ (GitHub Pages, organization AmityvilleFGT). Intended domain: www.amityvillefgt.com; the CNAME file is parked at `content/CNAME.later` until the domain's DNS is ready. No server or database.
 
 ## Pages
 
