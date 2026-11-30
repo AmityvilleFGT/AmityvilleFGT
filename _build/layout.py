@@ -3,6 +3,8 @@ import os
 
 SITE = "https://www.amityvillefgt.com"
 YOUTUBE = "https://www.youtube.com/@AFGTINC"
+# Bump VERSION whenever site.css, site.js or church.js change, so browsers load the new copy.
+VERSION = "20261129b"
 NAV = [
     ("Welcome", ""),
     ("About us", "Pages/About/"),
@@ -46,7 +48,7 @@ def page(path, title, desc, body, depth):
   <link rel="icon" type="image/png" sizes="32x32" href="{r}favicon-32x32.png">
   <link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
   <link rel="preload" href="{a}fonts/cinzel-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{a}site.css">
+  <link rel="stylesheet" href="{a}site.css?v={VERSION}">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -94,8 +96,8 @@ def page(path, title, desc, body, depth):
       <p class="legal">Senior Pastor Bishop William H. Walker II and Lady Peggy L. Walker.</p>
     </div>
   </footer>
-  <script src="{a}data/church.js"></script>
-  <script src="{a}site.js"></script>
+  <script src="{a}data/church.js?v={VERSION}"></script>
+  <script src="{a}site.js?v={VERSION}"></script>
 </body>
 </html>
 """
