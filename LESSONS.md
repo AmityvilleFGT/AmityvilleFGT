@@ -13,14 +13,15 @@ Done:
 - Screenshot review, desktop 1366 px and mobile 390 px, all 8 pages: no horizontal overflow, no broken images, all links and assets return 200 on the live site
 - Rickey's personal email removed from content\church-info.md and from Git history (amended the first commit, then force pushed)
 - GitHub: organization AmityvilleFGT created (contact Afgtpublicrelations1961@gmail.com); clenny-r is Owner; church account Afgtpr61 invited as Owner (pending until they accept); repo transferred from clenny-r and made public; Pages enabled
+- YouTube channel added (footer of every page, plus a "Watch services online" block on Pages\Messages): https://www.youtube.com/@AFGTINC (verified: Bishop Walker preaching, 28th Convocation; channel joined May 2025; no linked social pages)
 - CNAME moved to content\CNAME.later so the github.io address works until the domain is ready
 
-Not yet pushed at the end of session 2 (commit and push in GitHub Desktop): outreach-youth.jpg, pastors.jpg, counselor-1..3.jpg, 404.html, _build\p_404.py, README.md, LESSONS.md
+Pushed at the end of session 2: everything above, including the YouTube links.
 
 Still unused placeholder: Pages\assets\photos\building.jpg (no page uses it yet)
 
 ## To do
-1. Commit and push the files listed above (GitHub Desktop, AmityvilleFGT repo, "Commit to main", then "Push origin")
+1. Facebook: NOT added yet. The only Facebook page found for this church is "Amityville Full Gospel Tabernacle Reunion 2023" (https://www.facebook.com/profile.php?id=100091373675577, 30 Brefni St, 41 followers, last post June 2023, says "Established in 1960" while the seal says 1961). Ask the church for their current Facebook page; add it to YOUTUBE-style constant in _build\layout.py footer when confirmed. Do NOT use facebook.com/THEAFGT: that is a different AFGT (Pastor Travis, Alabama phone 334).
 2. Afgtpr61 accepts the Owner invite (signed in as Afgtpr61, at github.com/AmityvilleFGT or from the invite email)
 3. Church to confirm: service times, history, pastors' biography, counselor names and bios, outreach details, real events and announcements (edit Pages\assets\data\church.js). Remove class="tbc" once confirmed
 4. Real photos of the pastors and counselors from the church
@@ -43,4 +44,5 @@ Design rules: colours from the seal (wine #6E1E2E, deep #3F0F19, gold #E4B834, w
 9. Replacing an existing device file needs device_stage_files first, then device_commit_files with expectedMtimeMs.
 10. GitHub Desktop: "Add local repository" on a non-Git folder offers "create a repository here"; History > right click commit > "Amend commit" rewrites a pushed commit (then Force push).
 11. Organizations: a personal-account repo cannot have two owners; a free organization with both accounts as Owners is the way to share. Free GitHub Pages needs a public repo.
+13. Social links: always verify a page's address, phone and email before linking. "AFGT" is also used by an unrelated church in Alabama.
 12. Full-page review is fastest in the sandbox: stage the repo files, serve with python -m http.server, and take Playwright screenshots with /usr/bin/google-chrome at 1366 and 390 px wide.

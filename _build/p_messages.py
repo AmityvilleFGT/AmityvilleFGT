@@ -16,6 +16,9 @@ BODY = """
         <div>
           <h2>Announcements</h2>
           <div class="notes" id="announcements"></div>
+          <h2 style="margin-top:2.5rem">Watch services online</h2>
+          <p>Sermons and services from Amityville Full Gospel Tabernacle, including Bishop Walker's preaching, are on our YouTube channel.</p>
+          <a class="btn btn-wine" href="https://www.youtube.com/@AFGTINC" rel="noopener">Watch on YouTube</a>
         </div>
         <form class="card" id="signup" data-subject="Sign up for church updates">
           <h2>Stay in touch</h2>

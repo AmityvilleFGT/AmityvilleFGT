@@ -7,6 +7,9 @@
 - Senior Pastor: Bishop William H. Walker II and Lady Peggy L. Walker
 - Church emails: Afgtpublicrelations1961@gmail.com (public relations, used for website forms) and amityvillefullgospelav@gmail.com
 - Sender: Ricke'y McIntosh (Ms.), church contact
+- YouTube: https://www.youtube.com/@AFGTINC (verified 29 Nov 2026)
+- Facebook: only an old page found, "Amityville Full Gospel Tabernacle Reunion 2023" (facebook.com/profile.php?id=100091373675577); current page to be confirmed by the church
+- GitHub: organization AmityvilleFGT; church account Afgtpr61
 - Account login details were also in the email. They are deliberately NOT stored in this repository.
 
 ## Desired pages (as listed in the email)

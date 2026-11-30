@@ -2,6 +2,7 @@
 import os
 
 SITE = "https://www.amityvillefgt.com"
+YOUTUBE = "https://www.youtube.com/@AFGTINC"
 NAV = [
     ("Welcome", ""),
     ("About us", "Pages/About/"),
@@ -81,6 +82,7 @@ def page(path, title, desc, body, depth):
           <h2>Visit</h2>
           <p>30 Brefni Street<br>Amityville, NY 11701</p>
           <p><a data-church-email href="#"></a></p>
+          <p><a href="{YOUTUBE}" rel="noopener">Watch us on YouTube</a></p>
         </div>
         <div>
           <h2>Pages</h2>
